@@ -27,8 +27,6 @@ The config file has some global options has the top, but other than that, each r
 
 ## Rules
 
-[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
-
 ### Group
 
 [Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
@@ -333,8 +331,6 @@ value of 10 if this parameter is not included.
 **Note that if `entity`, `mod`, and `matcher` are used concurrently, it is _not_ an additive check! This means that an entity will be able to match _any_ of those three parameters that are present!**
 
 ## Misc Features & Info
-
-[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
 
 ### Reloading
 
