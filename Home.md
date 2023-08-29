@@ -1,1 +1,1 @@
-Soontm
+[English](https://github.com/TheComputerizer/Specified-Spawning/wiki/English)
