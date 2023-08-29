@@ -43,7 +43,7 @@ false if this parameter is not included. (currently unused)
 
 The spawn rule allows you to add new spawn entries. 
 
-* Accepts all selectors. 
+* Accepts all [selectors](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#selectors). 
 * Accepts parameter the `group` parameter
 * Accepts the `jockey` [sub rule](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#sub-rules).
 
@@ -57,7 +57,7 @@ default of "hostile" if this parameter is not included.
 
 The modify rule allows you to modify existing spawn entries.
 
-* Accepts all selectors. 
+* Accepts all [selectors](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#selectors). 
 * Accepts parameter the `group` and `new_group` parameters
 * Accepts the `jockey` [sub rule](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#sub-rules).
 
@@ -74,7 +74,7 @@ value group and does not do anything if this parameter is not included.
 
 The remove rule allows you to remove existing spawn entries.
 
-* Accepts all selectors, but does not check for weight and spawn counts of spawn entries to remove.
+* Accepts all [selectors](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#selectors), but does not check for weight and spawn counts of spawn entries to remove for entity selectors.
 * Accepts parameter the `group` parameter
 * Does not currently accept any [sub rules](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#sub-rules).
 
@@ -161,16 +161,19 @@ with multiple entities. Accepts any string value.
 min_group_size: The minimum number of mobs that will be spawned in a group when a matching spawn
 entry is spawned from. Note that in the case of multiple entity selectors being present for the same
 rule, this parameter will be taken from the first one even if it is not present. Accepts any integer 
-value with a default of 1.
+value with a default of 1 if this parameter is not included.
 
 max_group_size: The maximum number of mobs that will be spawned in a group when a matching spawn
 entry is spawned from. Note that in the case of multiple entity selectors being present for the same
 rule, this parameter will be taken from the first one even if it is not present. Accepts any integer 
-value with a default of what the min_group_size is set to.
+value with a default of what the min_group_size is set to if this parameter is not included.
 
-weight: The weight of all matching spawn entries. Note that in the case of multiple entity selectors
-being present for the samerule, this parameter will be taken from the first one even if it is not
-present. Accepts any integer value. with a default value of 10.
+weight: The weight of all matching spawn entries. Note that spawn weight is not equivalent to spawn
+chance. This means that rather than this parameter being "X percent chance" that the entity will
+spawn, it is instead the weight over the total weights of all potential spawn entries in an area.
+Also note that in the case of multiple entity selectors being present for the same rule, this 
+parameter will be taken from the first one even if it is not present. Accepts any integer value with
+a default value of 10 if this parameter is not included.
 ```
 
 **Note that if `entity`, `mod`, and `matcher` are used concurrently, it is _not_ an additive check! This means that an entity will be able to match _any_ of those three parameters that are present!**
@@ -186,7 +189,27 @@ Requires the [Game Stages](https://www.curseforge.com/minecraft/mc-mods/game-sta
 		gamestage = "stageOne"
 ```
 
-Determines the gamestage or gamestages that must be present or absent depending on how the parameters are set up
+Determines the gamestage or gamestages that must be present or absent **_for the players in the same dimension as the rule is getting run in_** depending on how the parameters are set up. The accepted parameters are `gamestage`, `isWhitelist`, `allStages`, and `allPlayers`. Here are what those do:
+
+```
+gamestage: The name of the gamestage or gamestages to check for. When checking for multiple stages,
+brackets must be used, like 'gamestage = [ "stageOne" "stageTwo" ]. Accepts any string value in the
+case of single gamestages or any list of string values in the case of multiple. If this parameter is
+not present it will treat any player as having the required stage.
+
+isWhitelist: Determines whether the selector checks if a player is required to have the 
+stage(s) [true] or if a player is required to not have the stage(s) [false]. Accepts true/false with
+a default value of true if this parameter is not included.
+
+allStages: Determines whether a player is required to have all stages if multiple stages are listed
+under the gamestage parameter. If isWhitelist is false, the player will be required to have none of
+the stages either way. Accepts true/false with a default value of false if this parameter is not 
+included.
+
+allPlayers: Determines whether all players in the dimension the parent rule is getting run in need
+to meet the other three parameters of gamestage, isWhitelist, and allStages. Accepts true/false with
+a default value of false if this parameter is not included.
+```
 
 ### Height
 
@@ -198,6 +221,16 @@ Determines the gamestage or gamestages that must be present or absent depending 
 		max = 30
 ```
 
+Determines the y coordinate bounds that the parent rule must be running in. The accepted parameters are `min` and `max`. Here are what those do:
+
+```
+min: The minimum y value. This value is inclusive meaning the y position must be at or greater than
+this value. Accepts any integer value with a default value of 0 if this parameter is not included.
+
+max: The maximum y value. This value is inclusive meaning the y position must be at or less than
+this value. Accepts any integer value with a default value of 255 if this parameter is not included.
+```
+
 ### Light
 
 **This is a sub table** 
@@ -205,6 +238,18 @@ Determines the gamestage or gamestages that must be present or absent depending 
 [rule]
 	[rule.light]
 		max = 3
+```
+
+Determines the light level that the parent rule must be running in. The accepted parameters are `min` and `max`. Here are what those do:
+
+```
+min: The minimum light level. This value is inclusive meaning the light level must be at or greater
+than this value. Accepts any integer value with a default value of 0 if this parameter is not 
+included.
+
+max: The maximum light level. This value is inclusive meaning the light level must be at or less
+than this value. Accepts any integer value with a default value of 7 if this parameter is not
+included.
 ```
 
 ## Sub Rules
@@ -221,7 +266,28 @@ A sub rule is a rule that can go in a sub table of rule or another sub table in 
 
 ### Jockey
 
-The jockey sub rule may be defined under any rule that accepts it as well as any sub rule that counts as an entity. As the jockey sub rule counts as an entity itself, you may define a jockey fub rule under another jockey subrule. See the full scale [example](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#example) for that. The accepted parameters are `biome`, `matcher`, and `mod`. Here are what those do:
+The jockey sub rule may be defined under any rule that accepts it as well as any sub rule that counts as an entity. As the jockey sub rule counts as an entity itself, you may define a jockey fub rule under another jockey subrule. See the full scale [example](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#example) for that. The accepted parameters are `entity`, `matcher`, `mod`, and `weight`. Here are what those do:
+
+```
+entity: The registered ID of the entity to match, such as "minecraft:skeleton". This must match the
+name of the biome exactly to pass. This can only match with one biome. Accepts any string value.
+
+mod: The modid of registered entity ID to match. For example, in "minecraft:skeleton", the modid
+would be "minecraft". This must match the modid exactly to pass. This can match with multiple 
+entities. Accepts any string value.
+
+matcher: The registered entity ID must contain this. For example, in "minecraft:skeleton", matchers
+of "skeleton", "ton", "le", "mine", "minecraft", or even just ":" would be valid. This can match
+with multiple entities. Accepts any string value.
+
+weight: The weight of this jockey sub rule respect to other jockey sub rules that are present in the
+same level. Note that weight is not equivalent to chance. This means that rather than this parameter
+being "X percent chance" that this jockey sub rule will be chosen, it is instead the weight over the
+total weights of all jockey sub rules of the same level. Accepts any integer value with a default
+value of 10 if this parameter is not included.
+```
+
+**Note that if `entity`, `mod`, and `matcher` are used concurrently, it is _not_ an additive check! This means that an entity will be able to match _any_ of those three parameters that are present!**
 
 ## Misc Features & Info
 
