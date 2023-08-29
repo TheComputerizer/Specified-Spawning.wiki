@@ -85,7 +85,7 @@ more_logging = true
 					entity = "minecraft:villager_golem"
 
 [spawn]
-	new_group = "test_group"
+	group = "test_group"
 	[spawn.entity]
 		entity = "minecraft:blaze"
 	[spawn.jockey]
