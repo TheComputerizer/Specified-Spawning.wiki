@@ -1,7 +1,5 @@
 # Specified Spawning
 
-The wiki is a WIP! Not all information may be present or explained very well yet.
-
 ## Index
 
 * [Toml Format](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#toml-format)
