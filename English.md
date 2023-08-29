@@ -41,3 +41,49 @@ The modify rule allows you to modify existing spawn entries.
 ### Remove
 
 The remove rule allows you to remove existing spawn entries.
+
+## Example
+
+```
+# General Config Options
+
+# Write more things to the log. Helpful for debugging purposes. Default value is false
+more_logging = true
+
+[[group]]
+	name = "test_group"
+	count = 200
+
+[[group]]
+	name = "hostile"
+	count = 50
+
+[[remove]]
+	[remove.entity]
+		entity = "minecraft:skeleton"
+
+[[remove]]
+	[remove.entity]
+		matcher = "slime"
+
+[[modify]]
+	group = "passive"
+	new_group = "hostile"
+	[modify.entity]
+		matcher = "chicken"
+	[modify.jockey]
+		entity = "minecraft:villager_golem"
+		[modify.jockey.jockey]
+			entity = "minecraft:villager_golem"
+				[modify.jockey.jockey.jockey]
+					entity = "minecraft:villager_golem"
+
+[spawn]
+	new_group = "test_group"
+	[spawn.entity]
+		entity = "minecraft:blaze"
+	[spawn.jockey]
+		entity = "minecraft:skeleton"
+		[spawn.jockey.jockey]
+			matcher = "ghast"
+```
