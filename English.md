@@ -6,4 +6,36 @@ Spawning rules for the mod are parsed via a TOML file in the config folder with 
 
 ## Layout
 
-The config file has some global options has the top, but other than that, each rule will be placed under a separate table. The accepted rules are `group`, `spawn`, `modify`, and `remove`.
+The config file has some global options has the top, but other than that, each rule will be placed under a separate table. The accepted rules are `group`, `spawn`, `modify`, and `remove`. Multiple of the same type of rule can be added.
+
+## Rules
+
+### Group
+
+The group rule lets you assign and modify spawning groups for entities. The accepted parameters are `name`, `count`, `weight`, `peaceful`, `animal`, and `aquatic`. Here are what those do
+
+```
+name: The name of the spawn group. This is what you will need to reference in the other rule types. The vanilla groups can be modified by using "hostile" for mobs, "passive" for animals, "ambient" for creatures like bats, and "aquatic" for aquatic entities like squids. Any other name will create a new spawn group. The default name is "hostile" if this parameter is not included.
+
+count: This is the maximum number of mobs in the group that will able to be spawned at once. The default is 20 for new groups or in the case of a vanilla group the normal count will be inherited if this parameter is not included.
+
+weight: (currently unused)
+
+peaceful: Set to true if this group is for non hostile mobs (currently unused)
+
+animal: Set to true if this group is for animals (currently unused)
+
+aquatic: Set to true if this group is for aquatic mobs (currently unused)
+```
+
+### Spawn
+
+The spawn rule allows you to add new spawn entries.
+
+### Modify
+
+The modify rule allows you to modify existing spawn entries.
+
+### Remove
+
+The remove rule allows you to remove existing spawn entries.
