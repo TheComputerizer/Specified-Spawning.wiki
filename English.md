@@ -20,36 +20,73 @@ The group rule lets you assign and modify spawning groups for entities. The acce
 name: The name of the spawn group. This is what you will need to reference in the other rule types.
 The vanilla groups can be modified by using "hostile" for mobs, "passive" for animals, "ambient" for
 creatures like bats, and "aquatic" for aquatic entities like squids. Any other name will create a new
-spawn group. The default name is "hostile" if this parameter is not included.
+spawn group. Accepts any string value with a default "hostile" if this parameter is not included.
 
-count: This is the maximum number of mobs in the group that will able to be spawned at once. The 
-default is 20 for new groups or in the case of a vanilla group the normal count will be inherited if
-this parameter is not included.
+count: This is the maximum number of mobs in the group that will able to be spawned at once. Accepts
+any integer value with a default 20 for new groups or in the case of a vanilla group the normal count 
+will be inherited if this parameter is not included.
 
-weight: (currently unused)
+weight: Accepts any integer value with a default of 100 if this parameter is not included. 
+(currently unused)
 
-peaceful: Set to true if this group is for non hostile mobs (currently unused)
+peaceful: Set to true if this group is for non hostile mobs. Accepts true/false with a default of
+false if this parameter is not included. (currently unused)
 
-animal: Set to true if this group is for animals (currently unused)
+animal: Set to true if this group is for animals. Accepts true/false with a default of
+false if this parameter is not included. (currently unused)
 
-aquatic: Set to true if this group is for aquatic mobs (currently unused)
+aquatic: Set to true if this group is for aquatic mobs. Accepts true/false with a default of
+false if this parameter is not included. (currently unused)
 ```
 
 ### Spawn
 
-The spawn rule allows you to add new spawn entries. Accepts all selectors. Accepts parameter the 'group' parameter and the 'jockey' subrule.
+The spawn rule allows you to add new spawn entries. 
+
+* Accepts all selectors. 
+* Accepts parameter the `group` parameter
+* Accepts the `jockey` [sub rule](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#sub-rules).
+
+Here are what the parameters do:
+```
+group: The name of the spawn group to check for spawn entries under. Accepts any string value with a
+default of "hostile" if this parameter is not included.
+```
 
 ### Modify
 
-The modify rule allows you to modify existing spawn entries. Accepts all selectors.
+The modify rule allows you to modify existing spawn entries.
+
+* Accepts all selectors. 
+* Accepts parameter the `group` and `new_group` parameters
+* Accepts the `jockey` [sub rule](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#sub-rules).
+
+Here are what the parameters do:
+```
+group: The name of the spawn group to check for spawn entries under. Accepts any string value with a
+default of "hostile" if this parameter is not included.
+
+new_group: The name of the spawn group to reassign any matching spawn entries to. Accepts any string
+value group and does not do anything if this parameter is not included.
+```
 
 ### Remove
 
-The remove rule allows you to remove existing spawn entries. Accepts all selectors, but does not check for weight and spawn counts of spawn entries to remove.
+The remove rule allows you to remove existing spawn entries.
+
+* Accepts all selectors, but does not check for weight and spawn counts of spawn entries to remove.
+* Accepts parameter the `group` parameter
+* Does not currently accept any [sub rules](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#sub-rules).
+
+Here are what the parameters do:
+```
+group: The name of the spawn group to check for spawn entries under. Accepts any string value with a
+default of "hostile" if this parameter is not included.
+```
 
 ## Selectors
 
-Selectors are the conditions for your rule tables. If there are multiple of the same type of selector present under a single rule table, any of that type is allowed to pass.
+Selectors are the conditions for your rule tables. If there are multiple of the same type of selector present under a single rule table, any of that type is allowed to pass. Note that if a rule only has biome and entity selectors it will only need to get run once and will therefore have no virtually no lasting impact on performance. Beyond those 2 selectors, other selector types are all checked _before_ an entity is instantiated only only what is needed to get checked will be checked for.
 
 ### Biome
 
@@ -75,6 +112,8 @@ matcher: The registered biome ID must contain this. For example, in "minecraft:p
 multiple biomes. Accepts any string value.
 ```
 
+**Note that if `biome`, `mod`, and `matcher` are used concurrently, it is _not_ an additive check! This means that a biome will be able to match _any_ of those three parameters that are present!**
+
 ### Dimension
 
 **This is _NOT_ a sub table**
@@ -82,6 +121,19 @@ multiple biomes. Accepts any string value.
 [rule]
 	dimension = 0
 ```
+
+Determines the dimension or dimensions the parent rule will be run in. Note that all of the following are valid for parsing this selector, with the exception that brackets _must_ be present when selecting multiple dimensions
+* `dimension = 0`
+* `dimension = "0"`
+* `dimension = [ 0 ]`
+* `dimension = [ "0" ]`
+* `dimension = [ 0 -1 ]`
+* `dimension = [ "0" "-1" ]`
+* `dimension = [ -343800852 -23 1 20 694 28885 ]`
+* `dimension = [ "-343800852" "-23" "1" "20" "694" "28885" ]`
+
+(bonus points to anyone who can name all of the dimensions associated with those ids by default in the last 2 examples)
+
 
 ### Entity
 
@@ -121,7 +173,11 @@ being present for the samerule, this parameter will be taken from the first one 
 present. Accepts any integer value. with a default value of 10.
 ```
 
+**Note that if `entity`, `mod`, and `matcher` are used concurrently, it is _not_ an additive check! This means that an entity will be able to match _any_ of those three parameters that are present!**
+
 ### Gamestage
+
+Requires the [Game Stages](https://www.curseforge.com/minecraft/mc-mods/game-stages) mod
 
 **This is a sub table** 
 ```
@@ -129,6 +185,8 @@ present. Accepts any integer value. with a default value of 10.
 	[rule.gamestage]
 		gamestage = "stageOne"
 ```
+
+Determines the gamestage or gamestages that must be present or absent depending on how the parameters are set up
 
 ### Height
 
