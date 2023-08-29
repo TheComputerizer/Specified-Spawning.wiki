@@ -42,6 +42,12 @@ The modify rule allows you to modify existing spawn entries.
 
 The remove rule allows you to remove existing spawn entries.
 
+## Misc Features
+
+### Reloading
+
+You can reload the rule file in game by running the command `/specifiedspawning reload`
+
 ## Example
 
 ```
