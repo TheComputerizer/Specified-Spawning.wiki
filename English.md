@@ -7,6 +7,7 @@ The wiki is a WIP! Not all information may be present or explained very well yet
 * [Toml Format](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#toml-format)
 * [Layout](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#layout)
 * [Rules](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#rules)
+	* [Group](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#group)
 * [Selectors](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#selectors)
 * [Sub Rules](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#sub-rules)
 * [Misc Features & Info](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#misc-features--info)
