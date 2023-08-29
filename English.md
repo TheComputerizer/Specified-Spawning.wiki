@@ -10,17 +10,24 @@ The wiki is a WIP! Not all information may be present or explained very well yet
 * [Selectors](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#selectors)
 * [Sub Rules](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#sub-rules)
 * [Misc Features & Info](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#misc-features--info)
-* [Small Scale Example](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#example)
+* [Example](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#example)
 
 ## TOML Format
+
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
 
 Spawning rules for the mod are parsed via a TOML file in the config folder with the name `specifiedspawning.toml`. If you want to read an in depth explanation of the TOML format you can read about that [here](https://toml.io/en/v1.0.0) or look at [this section of the Music Triggers wiki](https://github.com/TheComputerizer/Music-Triggers/wiki/English#toml-files) since the backend parser is the same
 
 ## Layout
 
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
+
 The config file has some global options has the top, but other than that, each rule will be placed under a separate table. The accepted rules are `group`, `spawn`, `modify`, and `remove`. Multiple of the same type of rule can be added.
 
+
 ## Rules
+
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
 
 ### Group
 
@@ -95,6 +102,8 @@ default of "hostile" if this parameter is not included.
 ```
 
 ## Selectors
+
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
 
 Selectors are the conditions for your rule tables. If there are multiple of the same type of selector present under a single rule table, any of that type is allowed to pass. Note that if a rule only has biome and entity selectors it will only need to get run once and will therefore have no virtually no lasting impact on performance. Beyond those 2 selectors, other selector types are all checked _before_ an entity is instantiated only only what is needed to get checked will be checked for.
 
@@ -264,6 +273,8 @@ included.
 
 ## Sub Rules
 
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
+
 A sub rule is a rule that can go in a sub table of rule or another sub table in some cases. For example, a `jockey` sub rule defined under a `modify` rule may look something like this:
 
 ```
@@ -301,6 +312,8 @@ value of 10 if this parameter is not included.
 
 ## Misc Features & Info
 
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
+
 ### Reloading
 
 You can reload the rule file in game by running the command `/specifiedspawning reload`
@@ -313,6 +326,8 @@ Zombie: weight=95 min_group_size=4 max_group_size=4
 ```
 
 ## Example
+
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
 
 ```
 # General Config Options
