@@ -1,1 +1,0 @@
-[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
