@@ -31,6 +31,8 @@ The config file has some global options has the top, but other than that, each r
 
 ### Group
 
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
+
 The group rule lets you assign and modify spawning groups for entities. The accepted parameters are `name`, `count`, `weight`, `peaceful`, `animal`, and `aquatic`. Here are what those do:
 
 ```
@@ -58,6 +60,8 @@ false if this parameter is not included. (currently unused)
 
 ### Spawn
 
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
+
 The spawn rule allows you to add new spawn entries. 
 
 * Accepts all [selectors](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#selectors). 
@@ -71,6 +75,8 @@ default of "hostile" if this parameter is not included.
 ```
 
 ### Modify
+
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
 
 The modify rule allows you to modify existing spawn entries.
 
@@ -88,6 +94,8 @@ value group and does not do anything if this parameter is not included.
 ```
 
 ### Remove
+
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
 
 The remove rule allows you to remove existing spawn entries.
 
@@ -108,6 +116,8 @@ default of "hostile" if this parameter is not included.
 Selectors are the conditions for your rule tables. If there are multiple of the same type of selector present under a single rule table, any of that type is allowed to pass. Note that if a rule only has biome and entity selectors it will only need to get run once and will therefore have no virtually no lasting impact on performance. Beyond those 2 selectors, other selector types are all checked _before_ an entity is instantiated only only what is needed to get checked will be checked for.
 
 ### Biome
+
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
 
 **This is a sub table** 
 ```
@@ -135,6 +145,8 @@ multiple biomes. Accepts any string value.
 
 ### Dimension
 
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
+
 **This is _NOT_ a sub table**
 ```
 [rule]
@@ -155,6 +167,8 @@ Determines the dimension or dimensions the parent rule will be run in. Note that
 
 
 ### Entity
+
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
 
 **This is a sub table** 
 ```
@@ -199,6 +213,8 @@ a default value of 10 if this parameter is not included.
 
 ### Gamestage
 
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
+
 Requires the [Game Stages](https://www.curseforge.com/minecraft/mc-mods/game-stages) mod
 
 **This is a sub table** 
@@ -232,6 +248,8 @@ a default value of false if this parameter is not included.
 
 ### Height
 
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
+
 **This is a sub table** 
 ```
 [rule]
@@ -251,6 +269,8 @@ this value. Accepts any integer value with a default value of 255 if this parame
 ```
 
 ### Light
+
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
 
 **This is a sub table** 
 ```
@@ -287,6 +307,8 @@ A sub rule is a rule that can go in a sub table of rule or another sub table in 
 
 ### Jockey
 
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
+
 The jockey sub rule may be defined under any rule that accepts it as well as any sub rule that counts as an entity. As the jockey sub rule counts as an entity itself, you may define a jockey fub rule under another jockey subrule. See the full scale [example](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#example) for that. The accepted parameters are `entity`, `matcher`, `mod`, and `weight`. Here are what those do:
 
 ```
@@ -316,14 +338,30 @@ value of 10 if this parameter is not included.
 
 ### Reloading
 
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
+
 You can reload the rule file in game by running the command `/specifiedspawning reload`
 
 ### Vanilla Info Dump
 
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
+
 Default spawn entry weights and groups sizes:
-```
-Zombie: weight=95 min_group_size=4 max_group_size=4
-```
+
+* Sheep:           group="passive" weight=12  min_group_size=4 max_group_size=4
+* Pig:             group="passive" weight=10  min_group_size=4 max_group_size=4
+* Chicken:         group="passive" weight=10  min_group_size=4 max_group_size=4
+* Cow:             group="passive" weight=8   min_group_size=4 max_group_size=4
+* Spider:          group="hostile" weight=100 min_group_size=4 max_group_size=4
+* Zombie:          group="hostile" weight=95  min_group_size=4 max_group_size=4
+* Zombie Villager: group="hostile" weight=5   min_group_size=1 max_group_size=1
+* Skeleton:        group="hostile" weight=100 min_group_size=4 max_group_size=4
+* Creeper:         group="hostile" weight=100 min_group_size=4 max_group_size=4
+* Slime:           group="hostile" weight=100 min_group_size=4 max_group_size=4
+* Enderman:        group="hostile" weight=10  min_group_size=1 max_group_size=4
+* Witch:           group="hostile" weight=5   min_group_size=1 max_group_size=1
+* Squid:           group="aquatic" weight=10  min_group_size=4 max_group_size=4
+* Bat:             group="ambient" weight=10  min_group_size=8 max_group_size=8
 
 ## Example
 
