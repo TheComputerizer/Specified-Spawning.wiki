@@ -1,5 +1,7 @@
 # Specified Spawning
 
+Wiki is updated for 0.1.0, 0.2.0 stuff is WIP
+
 ## Index
 
 * [Toml Format](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#toml-format)
