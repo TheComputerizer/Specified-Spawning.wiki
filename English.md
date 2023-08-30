@@ -137,7 +137,7 @@ Selectors are the conditions for your rule tables. If there are multiple of the 
 		biome = "minecraft:plains"
 ```
 
-Determines the biome or collection of biomes for the parent rule to look for spawn entries in. If no parameters are present, this will match _all_ registered biomes. Similarly, if no biome selector is present for a rule that looks for one, that rule will also be run for _all_ registered biomes. The accepted parameters are `biome`, `matcher`, and `mod`. Here are what those do:
+Determines the biome or collection of biomes for the parent rule to look for spawn entries in. If no parameters are present, this will match _all_ registered biomes. Similarly, if no biome selector is present for a rule that looks for one, that rule will also be run for _all_ registered biomes. The accepted parameters are `biome`, `matcher`, `mod`, and `invert`. Here are what those do:
 
 ```
 biome: The registered ID of the biome to match, such as "minecraft:plains". This must match the name
@@ -188,7 +188,7 @@ Determines the dimension or dimensions the parent rule will be run in. Note that
 		entity = "minecraft:skeleton"
 ```
 
-Determines the entity or collection of entities for the parent rule to look for matching spawn entries of. If no parameters are present, this will match _all_ registered entities . Similarly, if no entity selector is present for a rule that looks for one, that rule will also be run for _all_ registered entities. The accepted parameters are `entity`, `matcher`, `mod`, `min_group_size`, `max_group_size`, and `weight`. Here are what those do:
+Determines the entity or collection of entities for the parent rule to look for matching spawn entries of. If no parameters are present, this will match _all_ registered entities . Similarly, if no entity selector is present for a rule that looks for one, that rule will also be run for _all_ registered entities. The accepted parameters are `entity`, `matcher`, `mod`, `min_group_size`, `max_group_size`, `weight`, and `invert`. Here are what those do:
 
 ```
 entity: The registered ID of the entity to match, such as "minecraft:skeleton". This must match the
@@ -235,7 +235,7 @@ Requires the [Game Stages](https://www.curseforge.com/minecraft/mc-mods/game-sta
 		gamestage = "stageOne"
 ```
 
-Determines the gamestage or gamestages that must be present or absent **_for the players in the same dimension as the rule is getting run in_** depending on how the parameters are set up. The accepted parameters are `gamestage`, `isWhitelist`, `allStages`, and `allPlayers`. Here are what those do:
+Determines the gamestage or gamestages that must be present or absent **_for the players in the same dimension as the rule is getting run in_** depending on how the parameters are set up. The accepted parameters are `gamestage`, `isWhitelist`, `allStages`, `allPlayers`, and `invert`. Here are what those do:
 
 ```
 gamestage: The name of the gamestage or gamestages to check for. When checking for multiple stages,
@@ -269,7 +269,7 @@ a default value of false if this parameter is not included.
 		max = 30
 ```
 
-Determines the y coordinate bounds that the parent rule must be running in. The accepted parameters are `min` and `max`. Here are what those do:
+Determines the y coordinate bounds that the parent rule must be running in. The accepted parameters are `min`, `max`, `check_sky`, and `invert`. Here are what those do:
 
 ```
 min: The minimum y value. This value is inclusive meaning the y position must be at or greater than
@@ -277,6 +277,9 @@ this value. Accepts any integer value with a default value of 0 if this paramete
 
 max: The maximum y value. This value is inclusive meaning the y position must be at or less than
 this value. Accepts any integer value with a default value of 255 if this parameter is not included.
+
+check_sky: If this is true, the potential spawn position must not be able to see the sky. Accepts
+true/false with a default value of false if this parameter is not included.
 ```
 
 ### Light
