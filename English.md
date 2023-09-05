@@ -1,6 +1,6 @@
 # Specified Spawning
 
-Wiki is updated for 0.1.0, 0.2.0 stuff is WIP
+This wiki page is up to date for `0.3.0`
 
 ## Index
 
