@@ -11,13 +11,14 @@ Wiki is updated for 0.1.0, 0.2.0 stuff is WIP
 	* [Spawn](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#spawn)
 	* [Modify](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#modify)
 	* [Remove](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#remove)
-* [Selectors](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#selectors)
+* [Selectors (Vanilla)](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#selectors)
 	* [Biome](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#biome)
 	* [Dimension](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#dimension)
 	* [Entity](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#entity)
-	* [Gamestage](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#gamestage)
 	* [Height](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#height)
 	* [Light](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#light)
+* [Selectors (Modded)](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#selectors)
+	* [Gamestage](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#gamestage)
 * [Sub Rules](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#sub-rules)
 	* [Jockey](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#jockey)
 * [Misc Features & Info](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#misc-features--info)
@@ -120,7 +121,7 @@ group: The name of the spawn group to check for spawn entries under. Accepts any
 default of "hostile" if this parameter is not included.
 ```
 
-## Selectors
+## Selectors (Vanilla)
 
 [Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
 
@@ -222,41 +223,6 @@ a default value of 10 if this parameter is not included.
 
 **Note that if `entity`, `mod`, and `matcher` are used concurrently, it is _not_ an additive check! This means that an entity will be able to match _any_ of those three parameters that are present!**
 
-### Gamestage
-
-[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
-
-Requires the [Game Stages](https://www.curseforge.com/minecraft/mc-mods/game-stages) mod
-
-**This is a sub table** 
-```
-[rule]
-	[rule.gamestage]
-		gamestage = "stageOne"
-```
-
-Determines the gamestage or gamestages that must be present or absent **_for the players in the same dimension as the rule is getting run in_** depending on how the parameters are set up. The accepted parameters are `gamestage`, `isWhitelist`, `allStages`, `allPlayers`, and `invert`. Here are what those do:
-
-```
-gamestage: The name of the gamestage or gamestages to check for. When checking for multiple stages,
-brackets must be used, like 'gamestage = [ "stageOne" "stageTwo" ]. Accepts any string value in the
-case of single gamestages or any list of string values in the case of multiple. If this parameter is
-not present it will treat any player as having the required stage.
-
-isWhitelist: Determines whether the selector checks if a player is required to have the 
-stage(s) [true] or if a player is required to not have the stage(s) [false]. Accepts true/false with
-a default value of true if this parameter is not included.
-
-allStages: Determines whether a player is required to have all stages if multiple stages are listed
-under the gamestage parameter. If isWhitelist is false, the player will be required to have none of
-the stages either way. Accepts true/false with a default value of false if this parameter is not 
-included.
-
-allPlayers: Determines whether all players in the dimension the parent rule is getting run in need
-to meet the other three parameters of gamestage, isWhitelist, and allStages. Accepts true/false with
-a default value of false if this parameter is not included.
-```
-
 ### Height
 
 [Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
@@ -303,6 +269,43 @@ included.
 max: The maximum light level. This value is inclusive meaning the light level must be at or less
 than this value. Accepts any integer value with a default value of 7 if this parameter is not
 included.
+```
+
+## Selectors (Modded)
+
+### Gamestage
+
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
+
+Requires the [Game Stages](https://www.curseforge.com/minecraft/mc-mods/game-stages) mod
+
+**This is a sub table** 
+```
+[rule]
+	[rule.gamestage]
+		gamestage = "stageOne"
+```
+
+Determines the gamestage or gamestages that must be present or absent **_for the players in the same dimension as the rule is getting run in_** depending on how the parameters are set up. The accepted parameters are `gamestage`, `isWhitelist`, `allStages`, `allPlayers`, and `invert`. Here are what those do:
+
+```
+gamestage: The name of the gamestage or gamestages to check for. When checking for multiple stages,
+brackets must be used, like 'gamestage = [ "stageOne" "stageTwo" ]. Accepts any string value in the
+case of single gamestages or any list of string values in the case of multiple. If this parameter is
+not present it will treat any player as having the required stage.
+
+isWhitelist: Determines whether the selector checks if a player is required to have the 
+stage(s) [true] or if a player is required to not have the stage(s) [false]. Accepts true/false with
+a default value of true if this parameter is not included.
+
+allStages: Determines whether a player is required to have all stages if multiple stages are listed
+under the gamestage parameter. If isWhitelist is false, the player will be required to have none of
+the stages either way. Accepts true/false with a default value of false if this parameter is not 
+included.
+
+allPlayers: Determines whether all players in the dimension the parent rule is getting run in need
+to meet the other three parameters of gamestage, isWhitelist, and allStages. Accepts true/false with
+a default value of false if this parameter is not included.
 ```
 
 ## Sub Rules
