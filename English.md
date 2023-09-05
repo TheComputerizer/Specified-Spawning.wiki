@@ -17,8 +17,17 @@ Wiki is updated for 0.1.0, 0.2.0 stuff is WIP
 	* [Entity](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#entity)
 	* [Height](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#height)
 	* [Light](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#light)
+	* [Moon Phase](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#moon-phase)
+	* [Regional Difficulty](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#regional-difficulty)
+	* [Spawn Block](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#spawn-block)
+	* [Structure](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#structure)
 * [Selectors (Modded)](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#selectors-modded)
 	* [Gamestage](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#gamestage)
+	* [Bloodmoon](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#bloodmoon)
+	* [Fullmoon](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#fullmoon)
+	* [Harvestmoon](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#harvestmoon)
+	* [Star Shower](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#star-shower)
+	* [Scaling Difficulty](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#scaling-difficulty)
 * [Sub Rules](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#sub-rules)
 	* [Jockey](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#jockey)
 * [Misc Features & Info](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#misc-features--info)
@@ -435,6 +444,91 @@ included.
 all_players: Determines whether all players in the dimension the parent rule is getting run in need
 to meet the other three parameters of gamestage, is_whitelist, and all_stages. Accepts true/false with
 a default value of false if this parameter is not included.
+```
+
+### Bloodmoon
+
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
+
+Requires the [Nyx](https://www.curseforge.com/minecraft/mc-mods/nyx) mod
+
+**This is _NOT_ a sub table** 
+```
+[rule]
+	bloodmoon = true
+```
+
+Determines whether a bloodmoon should be happening in dimension the parent rule is getting run in. Accepts true/false with a default value of false if this selector is not included.
+
+### Fullmoon
+
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
+
+Requires the [Nyx](https://www.curseforge.com/minecraft/mc-mods/nyx) mod
+
+**This is _NOT_ a sub table** 
+```
+[rule]
+	fullmoon = true
+```
+
+Determines whether a full moon (the Nyx variant, _not_ the vanilla full moon phase) should be present in dimension the parent rule is getting run in. Accepts true/false with a default value of false if this selector is not included.
+
+### Harvestmoon
+
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
+
+Requires the [Nyx](https://www.curseforge.com/minecraft/mc-mods/nyx) mod
+
+**This is _NOT_ a sub table** 
+```
+[rule]
+	harvestmoon = true
+```
+
+Determines whether a harvest moon should be happening in dimension the parent rule is getting run in. Accepts true/false with a default value of false if this selector is not included.
+
+### Star Shower
+
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
+
+Requires the [Nyx](https://www.curseforge.com/minecraft/mc-mods/nyx) mod
+
+**This is _NOT_ a sub table** 
+```
+[rule]
+	starshower = true
+```
+
+Determines whether a star shower should be happening in dimension the parent rule is getting run in. Accepts true/false with a default value of false if this selector is not included.
+
+### Scaling Difficulty
+
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
+
+Requires the [Scaling Health](https://www.curseforge.com/minecraft/mc-mods/scaling-health) mod
+
+**This is a sub table** 
+```
+[rule]
+	[rule.scalingdifficulty]
+		min = 50
+```
+
+Determines the bounds of the Scaling Health difficulty that the nearest player to the potential spawning position of the parent rule must be within. The accepted parameters are `min`, `max`, and `inverted`. Here are what those do:
+
+```
+min: The minimum difficulty value. This value is inclusive meaning the difficulty must be at or
+greater than this value. Accepts any decimal value at or greater than 0 with a default value of
+0 if this parameter is not included.
+
+max: The maximum difficulty value. This value is inclusive meaning the  difficulty must be at or
+less than this value. Accepts any decimal value at or greater than 0 with a default value of the
+maximum difficulty from the Scaling Health config if this parameter is not included.
+
+inverted: If this is true, the local difficulty must be outside of the min/max bounds. Any local
+difficulty value less than the min value or greater than the max value will be valid. Accepts
+true/false with a default of false if this parameter is not included.
 ```
 
 ## Sub Rules
