@@ -138,7 +138,7 @@ Selectors are the conditions for your rule tables. If there are multiple of the 
 		biome = "minecraft:plains"
 ```
 
-Determines the biome or collection of biomes for the parent rule to look for spawn entries in. If no parameters are present, this will match _all_ registered biomes. Similarly, if no biome selector is present for a rule that looks for one, that rule will also be run for _all_ registered biomes. The accepted parameters are `biome`, `matcher`, `mod`, and `invert`. Here are what those do:
+Determines the biome or collection of biomes for the parent rule to look for spawn entries in. If no parameters are present, this will match _all_ registered biomes. Similarly, if no biome selector is present for a rule that looks for one, that rule will also be run for _all_ registered biomes. The accepted parameters are `biome`, `matcher`, `mod`, and `inverted`. Here are what those do:
 
 ```
 biome: The registered ID of the biome to match, such as "minecraft:plains". This must match the name
@@ -151,6 +151,10 @@ Accepts any string value.
 matcher: The registered biome ID must contain this. For example, in "minecraft:plains", matchers of
 "plains", "ins", "la", "mine", "minecraft", or even just ":" would be valid. This can match with 
 multiple biomes. Accepts any string value.
+
+inverted: If this is true, the other 3 parameters of biome, mod, and matcher will be used as a
+blacklist and all biomes other than the matching ones will be selected. Accepts true/false with a
+default of false if this parameter is not included.
 ```
 
 **Note that if `biome`, `mod`, and `matcher` are used concurrently, it is _not_ an additive check! This means that a biome will be able to match _any_ of those three parameters that are present!**
@@ -189,11 +193,11 @@ Determines the dimension or dimensions the parent rule will be run in. Note that
 		entity = "minecraft:skeleton"
 ```
 
-Determines the entity or collection of entities for the parent rule to look for matching spawn entries of. If no parameters are present, this will match _all_ registered entities . Similarly, if no entity selector is present for a rule that looks for one, that rule will also be run for _all_ registered entities. The accepted parameters are `entity`, `matcher`, `mod`, `min_group_size`, `max_group_size`, `weight`, and `invert`. Here are what those do:
+Determines the entity or collection of entities for the parent rule to look for matching spawn entries of. If no parameters are present, this will match _all_ registered entities . Similarly, if no entity selector is present for a rule that looks for one, that rule will also be run for _all_ registered entities. The accepted parameters are `entity`, `matcher`, `mod`, `min_group_size`, `max_group_size`, `weight`, and `inverted`. Here are what those do:
 
 ```
 entity: The registered ID of the entity to match, such as "minecraft:skeleton". This must match the
-name of the biome exactly to pass. This can only match with one biome. Accepts any string value.
+name of the entity exactly to pass. This can only match with one biome. Accepts any string value.
 
 mod: The modid of registered entity ID to match. For example, in "minecraft:skeleton", the modid
 would be "minecraft". This must match the modid exactly to pass. This can match with multiple 
@@ -219,6 +223,10 @@ spawn, it is instead the weight over the total weights of all potential spawn en
 Also note that in the case of multiple entity selectors being present for the same rule, this 
 parameter will be taken from the first one even if it is not present. Accepts any integer value with
 a default value of 10 if this parameter is not included.
+
+inverted: If this is true, the 3 parameters of entity, mod, and matcher will be used as a blacklist 
+and all entities other than the matching ones will be selected. Accepts true/false with a default of
+false if this parameter is not included.
 ```
 
 **Note that if `entity`, `mod`, and `matcher` are used concurrently, it is _not_ an additive check! This means that an entity will be able to match _any_ of those three parameters that are present!**
@@ -235,7 +243,7 @@ a default value of 10 if this parameter is not included.
 		max = 30
 ```
 
-Determines the y coordinate bounds that the parent rule must be running in. The accepted parameters are `min`, `max`, `check_sky`, and `invert`. Here are what those do:
+Determines the y coordinate bounds that the parent rule must be running in. The accepted parameters are `min`, `max`, `check_sky`, and `inverted`. Here are what those do:
 
 ```
 min: The minimum y value. This value is inclusive meaning the y position must be at or greater than
@@ -246,6 +254,10 @@ this value. Accepts any integer value with a default value of 255 if this parame
 
 check_sky: If this is true, the potential spawn position must not be able to see the sky. Accepts
 true/false with a default value of false if this parameter is not included.
+
+inverted: If this is true, the y position must be outside of the min/max bounds. Any y position less
+than the min value or greater than the max value will be valid. Accepts true/false with a default of
+false if this parameter is not included.
 ```
 
 ### Light
@@ -259,7 +271,7 @@ true/false with a default value of false if this parameter is not included.
 		max = 3
 ```
 
-Determines the light level that the parent rule must be running in. The accepted parameters are `min` and `max`. Here are what those do:
+Determines the light level that the parent rule must be running in. The accepted parameters are `min`, `max`, and `inverted`. Here are what those do:
 
 ```
 min: The minimum light level. This value is inclusive meaning the light level must be at or greater
@@ -268,6 +280,123 @@ included.
 
 max: The maximum light level. This value is inclusive meaning the light level must be at or less
 than this value. Accepts any integer value with a default value of 7 if this parameter is not
+included.
+
+inverted: If this is true, the light level must be outside of the min/max bounds. Any light level
+less than the min value or greater than the max value will be valid. Accepts true/false with a
+default of false if this parameter is not included.
+```
+
+### Moon Phase
+
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
+
+**This is a sub table** 
+```
+[rule]
+	[rule.moonphase]
+		moon_phase = [ 1 2 7 8 ]
+```
+
+Determines the moon phase that the parent rule must be running in. The accepted parameters are `moon_phase` and `inverted`. Here are what those do:
+
+```
+moon_phase: The phase or phases of the moon that the dimension of the potential spawning position
+must be in. Accepts 1, 2, 3, 4, 5, 6, 7, 8, or any combination of those numbers. The phase for each
+number is listed below.
+1 = Full Moon
+2 = Waning Gibbous
+3 = Last Quarter
+4 = Waning Crescent
+5 = New Moon
+6 = Waxing Crescent
+7 = First Quarter
+8 = Waxing Gibbous
+
+inverted: If this is true, the moon_phase parameter will act as a blacklist and any phase other than
+those listed will be valid. Accepts true/false with a default of false if this parameter is not
+included.
+```
+
+### Regional Difficulty
+
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
+
+**This is a sub table** 
+```
+[rule]
+	[rule.regionaldifficulty]
+		min = 2
+		max = 5
+```
+
+Determines the bounds of the local difficulty that the parent rule must be running in. The accepted parameters are `min`, `max`, and `inverted`. Here are what those do:
+
+```
+min: The minimum local difficulty. This value is inclusive meaning the local difficulty must be
+at or greater than this value. Accepts any decimal value at or greater than 0 with a default
+value of 0 if this parameter is not included.
+
+max: The maximum local difficulty. This value is inclusive meaning the local difficulty must be
+at or less than this value. Accepts any decimal value at or greater than 0 with a default value
+of 6.75 (the maximum possible local difficulty in hard/hardcore) if this parameter is not
+included.
+
+inverted: If this is true, the local difficulty must be outside of the min/max bounds. Any local
+difficulty value less than the min value or greater than the max value will be valid. Accepts
+true/false with a default of false if this parameter is not included.
+```
+
+### Spawn Block
+
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
+
+**This is a sub table** 
+```
+[rule]
+	[rule.spawnblock]
+		matcher = "stone"
+```
+
+Determines a valid spawn block type for the parent rule. Note that this selector checks both the potential spawning position as well as the position _under_ the potential spawning position for a more accurate check. The accepted parameters are `block`, `matcher`, `mod`, and `inverted`. Here are what those do:
+
+```
+block: The registered ID of the block to match, such as "minecraft:stone". This must match the
+name of the block exactly to pass. This can only match with one biome. Accepts any string value.
+
+mod: The modid of registered block ID to match. For example, in "minecraft:stone", the modid
+would be "minecraft". This must match the modid exactly to pass. This can match with multiple 
+entities. Accepts any string value.
+
+matcher: The registered block ID must contain this. For example, in "minecraft:stone", matchers
+of "stone", "ton", "ne", "mine", "minecraft", or even just ":" would be valid. This can match
+with multiple blocks. Accepts any string value.
+
+inverted: If this is true, the 3 parameters of block, mod, and matcher will be used as a blacklist
+and all blocks other than the matching ones will be selected. Accepts true/false with a default of
+false if this parameter is not included.
+```
+
+### Structure
+
+[Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
+
+**This is a sub table** 
+```
+[rule]
+	[rule.structure]
+		matcher = "stone"
+```
+
+Determines the structure that the parent rule must be running in. The accepted parameters are `structure` and `inverted`. Here are what those do:
+
+```
+structure: The registered name of the structure to match. This must match exactly, like 
+"Village", "Mansion, or "Stronghold" and may only be able to match vanilla structures (needs
+verification). Accepts any string value.
+
+inverted: If this is true, the structure parameter will act as a blacklist and all other 
+structures will be valid. Accepts true/false with a default of false if this parameter is not
 included.
 ```
 
@@ -294,17 +423,17 @@ brackets must be used, like 'gamestage = [ "stageOne" "stageTwo" ]. Accepts any 
 case of single gamestages or any list of string values in the case of multiple. If this parameter is
 not present it will treat any player as having the required stage.
 
-isWhitelist: Determines whether the selector checks if a player is required to have the 
+is_whitelist: Determines whether the selector checks if a player is required to have the 
 stage(s) [true] or if a player is required to not have the stage(s) [false]. Accepts true/false with
 a default value of true if this parameter is not included.
 
-allStages: Determines whether a player is required to have all stages if multiple stages are listed
-under the gamestage parameter. If isWhitelist is false, the player will be required to have none of
+all_stages: Determines whether a player is required to have all stages if multiple stages are listed
+under the gamestage parameter. If is_whitelist is false, the player will be required to have none of
 the stages either way. Accepts true/false with a default value of false if this parameter is not 
 included.
 
-allPlayers: Determines whether all players in the dimension the parent rule is getting run in need
-to meet the other three parameters of gamestage, isWhitelist, and allStages. Accepts true/false with
+all_players: Determines whether all players in the dimension the parent rule is getting run in need
+to meet the other three parameters of gamestage, is_whitelist, and all_stages. Accepts true/false with
 a default value of false if this parameter is not included.
 ```
 
