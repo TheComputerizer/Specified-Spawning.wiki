@@ -526,7 +526,7 @@ max: The maximum difficulty value. This value is inclusive meaning the  difficul
 less than this value. Accepts any decimal value at or greater than 0 with a default value of the
 maximum difficulty from the Scaling Health config if this parameter is not included.
 
-inverted: If this is true, the local difficulty must be outside of the min/max bounds. Any local
+inverted: If this is true, the difficulty value must be outside of the min/max bounds. Any
 difficulty value less than the min value or greater than the max value will be valid. Accepts
 true/false with a default of false if this parameter is not included.
 ```
