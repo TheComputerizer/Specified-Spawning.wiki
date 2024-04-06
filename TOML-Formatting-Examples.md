@@ -11,3 +11,11 @@ All of my mods that utilize TOML files are backed by the custom parser I impleme
 # Spacing
 
 TBD
+
+# Tables
+
+TBD
+
+# Variables
+
+TBD
