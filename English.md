@@ -86,7 +86,7 @@ false if this parameter is not included. (currently unused)
 The spawn rule allows you to add new spawn entries. 
 
 * Accepts all [selectors](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#selectors). 
-* Accepts parameter the `group` parameter
+* Accepts the `group` parameter
 * Accepts the `jockey` [sub rule](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#sub-rules).
 
 Here are what the parameters do:
@@ -102,7 +102,7 @@ default of "hostile" if this parameter is not included.
 The modify rule allows you to modify existing spawn entries.
 
 * Accepts all [selectors](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#selectors). 
-* Accepts parameter the `group` and `new_group` parameters
+* Accepts the `group` and `new_group` parameters
 * Accepts the `jockey` [sub rule](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#sub-rules).
 
 Here are what the parameters do:
@@ -121,7 +121,7 @@ value group and does not do anything if this parameter is not included.
 The remove rule allows you to remove existing spawn entries.
 
 * Accepts all [selectors](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#selectors), but does not check for weight and spawn counts of spawn entries to remove for entity selectors.
-* Accepts parameter the `group` parameter
+* Accepts the `group` parameter
 * Does not currently accept any [sub rules](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#sub-rules).
 
 Here are what the parameters do:
@@ -535,7 +535,7 @@ true/false with a default of false if this parameter is not included.
 
 [Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
 
-A sub rule is a rule that can go in a sub table of rule or another sub table in some cases. For example, a `jockey` sub rule defined under a `modify` rule may look something like this:
+A sub rule is a rule that can go in a sub table of a rule or another sub rule in some cases. For example, a `jockey` sub rule defined under a `modify` rule may look something like this:
 
 ```
 [modify]
@@ -549,7 +549,7 @@ A sub rule is a rule that can go in a sub table of rule or another sub table in 
 
 [Index](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#index)
 
-The jockey sub rule may be defined under any rule that accepts it as well as any sub rule that counts as an entity. As the jockey sub rule counts as an entity itself, you may define a jockey fub rule under another jockey subrule. See the full scale [example](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#example) for that. The accepted parameters are `entity`, `matcher`, `mod`, and `weight`. Here are what those do:
+The jockey sub rule may be defined under any rule that accepts it as well as any sub rule that counts as an entity. As the jockey sub rule counts as an entity itself, you may define a jockey sub rule under another jockey sub rule. See the full scale [example](https://github.com/TheComputerizer/Specified-Spawning/wiki/English#example) for that. The accepted parameters are `entity`, `matcher`, `mod`, and `weight`. Here are what those do:
 
 ```
 entity: The registered ID of the entity to match, such as "minecraft:skeleton". This must match the
